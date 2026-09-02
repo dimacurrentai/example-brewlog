@@ -1,0 +1,41 @@
+import json
+
+import pytest
+
+from brewlog.cli import main
+
+ESPRESSO = ["add", "--method", "espresso", "--seconds", "28", "--dose", "18"]
+
+
+def test_add_appends_a_json_line(logfile):
+    code = main(["add", "--method", "pour_over", "--roast", "light",
+                 "--seconds", "180", "--dose", "18", "--notes", "floral"])
+    assert code == 0
+    record = json.loads(logfile.read_text().splitlines()[0])
+    assert record["method"] == "pour_over"
+    assert record["roast"] == "light"
+    assert record["seconds"] == 180
+    assert record["notes"] == "floral"
+
+
+def test_roast_defaults_to_medium(logfile):
+    main(ESPRESSO)
+    assert json.loads(logfile.read_text())["roast"] == "medium"
+
+
+def test_unknown_method_is_rejected(logfile):
+    with pytest.raises(SystemExit):
+        main(["add", "--method", "moka", "--seconds", "60", "--dose", "15"])
+    assert not logfile.exists()
+
+
+def test_list_shows_logged_brews(logfile, capsys):
+    main(ESPRESSO)
+    capsys.readouterr()
+    assert main(["list"]) == 0
+    assert "espresso" in capsys.readouterr().out
+
+
+def test_list_on_empty_log(logfile, capsys):
+    assert main(["list"]) == 0
+    assert "No brews logged yet." in capsys.readouterr().out
