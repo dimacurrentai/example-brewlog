@@ -39,3 +39,11 @@ def test_list_shows_logged_brews(logfile, capsys):
 def test_list_on_empty_log(logfile, capsys):
     assert main(["list"]) == 0
     assert "No brews logged yet." in capsys.readouterr().out
+def test_stats_prints_averages(logfile, capsys):
+    main(ESPRESSO)
+    main(["add", "--method", "pour_over", "--seconds", "180", "--dose", "18"])
+    capsys.readouterr()
+    assert main(["stats"]) == 0
+    out = capsys.readouterr().out
+    assert "Brews: 2" in out
+    assert "pour_over" in out and "3:00" in out
