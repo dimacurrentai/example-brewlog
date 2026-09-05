@@ -1,4 +1,4 @@
-"""Command line entry point: ``brewlog add | list``."""
+"""Command line entry point: ``brewlog add | list | stats``."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .kinds import BrewMethod, Roast
 from .models import Brew
+from .stats import format_seconds, summarize
 
 
 def data_path() -> Path:
@@ -56,6 +57,22 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_stats(args: argparse.Namespace) -> int:
+    summary = summarize(load_brews(data_path()))
+    if not summary["count"]:
+        print("No brews logged yet.")
+        return 0
+    print(f"Brews: {summary['count']}")
+    print(f"Average brew time: {format_seconds(summary['avg_seconds'])}")
+    print("By method:")
+    for label, m in summary["by_method"].items():
+        print(f"  {label:<13} {m['count']:>3}  avg {format_seconds(m['avg_seconds'])}")
+    print("By roast:")
+    for roast, n in summary["by_roast"].items():
+        print(f"  {roast:<13} {n:>3}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="brewlog", description="Log coffee brews.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -70,6 +87,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     ls = sub.add_parser("list", help="show logged brews")
     ls.set_defaults(func=cmd_list)
+
+    st = sub.add_parser("stats", help="show counts and average brew times")
+    st.set_defaults(func=cmd_stats)
     return parser
 
 
