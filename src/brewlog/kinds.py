@@ -11,6 +11,7 @@ class BrewMethod(Enum):
     FRENCH_PRESS = "french_press"
     ESPRESSO = "espresso"
     COLD_BREW = "cold_brew"
+    AEROPRESS = "aeropress"
 
 
 class Roast(Enum):
