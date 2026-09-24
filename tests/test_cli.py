@@ -53,3 +53,10 @@ def test_cold_brew_is_accepted(logfile):
 def test_aeropress_is_accepted(logfile):
     assert main(["add", "--method", "aeropress", "--seconds", "120", "--dose", "15"]) == 0
     assert json.loads(logfile.read_text())["method"] == "aeropress"
+@pytest.mark.parametrize("flag", ["--seconds", "--dose"])
+def test_non_positive_numbers_are_rejected(logfile, flag):
+    argv = ["add", "--method", "espresso", "--seconds", "28", "--dose", "18"]
+    argv[argv.index(flag) + 1] = "0"
+    with pytest.raises(SystemExit):
+        main(argv)
+    assert not logfile.exists()
