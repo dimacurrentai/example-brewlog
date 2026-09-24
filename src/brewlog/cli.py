@@ -73,6 +73,20 @@ def cmd_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("must be greater than zero")
+    return value
+
+
+def _positive_float(text: str) -> float:
+    value = float(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("must be greater than zero")
+    return value
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="brewlog", description="Log coffee brews.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -80,8 +94,8 @@ def build_parser() -> argparse.ArgumentParser:
     add = sub.add_parser("add", help="log a brew")
     add.add_argument("--method", required=True, choices=[m.value for m in BrewMethod])
     add.add_argument("--roast", default=Roast.MEDIUM.value, choices=[r.value for r in Roast])
-    add.add_argument("--seconds", required=True, type=int, help="brew time in seconds")
-    add.add_argument("--dose", required=True, type=float, help="coffee dose in grams")
+    add.add_argument("--seconds", required=True, type=_positive_int, help="brew time in seconds")
+    add.add_argument("--dose", required=True, type=_positive_float, help="coffee dose in grams")
     add.add_argument("--notes", default="")
     add.set_defaults(func=cmd_add)
 
