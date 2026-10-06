@@ -47,9 +47,10 @@ def test_stats_prints_averages(logfile, capsys):
     out = capsys.readouterr().out
     assert "Brews: 2" in out
     assert "pour_over" in out and "3:00" in out
-def test_cold_brew_is_accepted(logfile):
-    assert main(["add", "--method", "cold_brew", "--seconds", "43200", "--dose", "60"]) == 0
-    assert json.loads(logfile.read_text())["method"] == "cold_brew"
+def test_cold_brew_is_no_longer_accepted(logfile):
+    with pytest.raises(SystemExit):
+        main(["add", "--method", "cold_brew", "--seconds", "43200", "--dose", "60"])
+    assert not logfile.exists()
 def test_aeropress_is_accepted(logfile):
     assert main(["add", "--method", "aeropress", "--seconds", "120", "--dose", "15"]) == 0
     assert json.loads(logfile.read_text())["method"] == "aeropress"
