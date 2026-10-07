@@ -61,3 +61,20 @@ def test_non_positive_numbers_are_rejected(logfile, flag):
     with pytest.raises(SystemExit):
         main(argv)
     assert not logfile.exists()
+LEGACY_LINE = json.dumps({
+    "logged_at": "2026-09-14T07:00:00+00:00", "method": "cold_brew", "roast": "medium",
+    "seconds": 43200, "dose_g": 60.0, "notes": "",
+})
+
+
+def test_list_keeps_lines_with_an_unknown_method(logfile, capsys):
+    logfile.write_text(LEGACY_LINE + "\n")
+    assert main(["list"]) == 0
+    assert "other" in capsys.readouterr().out
+
+
+def test_unknown_method_is_written_back_unchanged():
+    from brewlog.models import Brew
+    brew = Brew.from_dict(json.loads(LEGACY_LINE))
+    assert brew.method_label == "other"
+    assert brew.to_dict()["method"] == "cold_brew"
