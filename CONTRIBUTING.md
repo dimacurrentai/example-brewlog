@@ -23,3 +23,7 @@ template, and merge once the reviewer approves. Small fixes can go straight to
 `BrewMethod` and `Roast` are deliberately small, closed lists. Values are
 written to the log as strings, so never rename one; add or remove members only
 with a reason in the commit message.
+## Decisions
+
+Anything we would otherwise re-argue in six months goes in `docs/decisions.md`:
+a dated entry with the context, the decision and what it costs us.
