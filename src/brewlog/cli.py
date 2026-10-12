@@ -2,32 +2,12 @@
 from __future__ import annotations
 
 import argparse
-import json
-import os
 from datetime import datetime, timezone
-from pathlib import Path
 
+from . import storage
 from .kinds import BrewMethod, Roast
 from .models import Brew
 from .stats import format_seconds, summarize
-
-
-def data_path() -> Path:
-    override = os.environ.get("BREWLOG_FILE")
-    return Path(override) if override else Path.home() / ".brewlog.jsonl"
-
-
-def append_brew(path: Path, brew: Brew) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(brew.to_dict()) + "\n")
-
-
-def load_brews(path: Path) -> list[Brew]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8") as fh:
-        return [Brew.from_dict(json.loads(line)) for line in fh]
 
 
 def cmd_add(args: argparse.Namespace) -> int:
@@ -39,13 +19,13 @@ def cmd_add(args: argparse.Namespace) -> int:
         logged_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         notes=args.notes,
     )
-    append_brew(data_path(), brew)
+    storage.append(storage.default_path(), brew)
     print(f"Logged {brew.method_label} ({brew.roast.value}), {brew.seconds}s")
     return 0
 
 
 def cmd_list(args: argparse.Namespace) -> int:
-    brews = load_brews(data_path())
+    brews = storage.load(storage.default_path())
     if not brews:
         print("No brews logged yet.")
         return 0
@@ -58,7 +38,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 
 def cmd_stats(args: argparse.Namespace) -> int:
-    summary = summarize(load_brews(data_path()))
+    summary = summarize(storage.load(storage.default_path()))
     if not summary["count"]:
         print("No brews logged yet.")
         return 0
