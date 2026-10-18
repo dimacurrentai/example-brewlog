@@ -1,4 +1,4 @@
-from brewlog.kinds import BrewMethod, Roast
+from brewlog.enums import BrewMethod, Roast
 from brewlog.models import Brew
 from brewlog.stats import format_seconds, summarize
 

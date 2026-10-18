@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .kinds import BrewMethod, Roast
+from .enums import BrewMethod, Roast
 
 # Shown for log lines whose method is no longer (or not yet) a BrewMethod.
 OTHER_LABEL = "other"
