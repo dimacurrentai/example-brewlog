@@ -1,5 +1,5 @@
 from brewlog import storage
-from brewlog.kinds import BrewMethod, Roast
+from brewlog.enums import BrewMethod, Roast
 from brewlog.models import Brew
 
 

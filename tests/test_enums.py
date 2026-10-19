@@ -1,6 +1,6 @@
 import pytest
 
-from brewlog.kinds import BrewMethod
+from brewlog.enums import BrewMethod
 
 
 def test_brew_method_values_are_stable():

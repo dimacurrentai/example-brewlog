@@ -5,7 +5,7 @@ import argparse
 from datetime import datetime, timezone
 
 from . import storage
-from .kinds import BrewMethod, Roast
+from .enums import BrewMethod, Roast
 from .models import Brew
 from .stats import format_seconds, summarize
 
