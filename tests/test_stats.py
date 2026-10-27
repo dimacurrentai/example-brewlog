@@ -28,3 +28,10 @@ def test_summarize_empty():
 def test_format_seconds():
     assert format_seconds(195) == "3:15"
     assert format_seconds(None) == "n/a"
+def test_unknown_methods_are_counted_but_not_averaged():
+    legacy = Brew(method="cold_brew", roast=Roast.MEDIUM, seconds=43200, dose_g=60.0,
+                  logged_at="2026-09-14T07:00:00+00:00")
+    s = summarize([brew(BrewMethod.POUR_OVER, 180), legacy])
+    assert s["count"] == 2
+    assert s["avg_seconds"] == 180
+    assert s["by_method"]["other"] == {"count": 1, "avg_seconds": None}
