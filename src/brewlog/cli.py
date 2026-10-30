@@ -26,6 +26,8 @@ def cmd_add(args: argparse.Namespace) -> int:
 
 def cmd_list(args: argparse.Namespace) -> int:
     brews = storage.load(storage.default_path())
+    if args.method:
+        brews = [b for b in brews if b.method_label == args.method]
     if not brews:
         print("No brews logged yet.")
         return 0
@@ -80,6 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
     add.set_defaults(func=cmd_add)
 
     ls = sub.add_parser("list", help="show logged brews")
+    ls.add_argument("--method", choices=[m.value for m in BrewMethod], help="only this method")
     ls.set_defaults(func=cmd_list)
 
     st = sub.add_parser("stats", help="show counts and average brew times")

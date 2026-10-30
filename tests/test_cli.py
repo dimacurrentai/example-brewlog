@@ -78,3 +78,10 @@ def test_unknown_method_is_written_back_unchanged():
     brew = Brew.from_dict(json.loads(LEGACY_LINE))
     assert brew.method_label == "other"
     assert brew.to_dict()["method"] == "cold_brew"
+def test_list_can_filter_by_method(logfile, capsys):
+    main(ESPRESSO)
+    main(["add", "--method", "pour_over", "--seconds", "180", "--dose", "18"])
+    capsys.readouterr()
+    main(["list", "--method", "espresso"])
+    out = capsys.readouterr().out
+    assert "espresso" in out and "pour_over" not in out
