@@ -85,3 +85,8 @@ def test_list_can_filter_by_method(logfile, capsys):
     main(["list", "--method", "espresso"])
     out = capsys.readouterr().out
     assert "espresso" in out and "pour_over" not in out
+def test_stats_json(logfile, capsys):
+    main(ESPRESSO)
+    capsys.readouterr()
+    main(["stats", "--json"])
+    assert json.loads(capsys.readouterr().out)["count"] == 1
