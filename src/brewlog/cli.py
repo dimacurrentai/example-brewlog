@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 from datetime import datetime, timezone
 
 from . import storage
@@ -42,9 +41,6 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_stats(args: argparse.Namespace) -> int:
     summary = summarize(storage.load(storage.default_path()))
-    if args.json:
-        print(json.dumps(summary, indent=2))
-        return 0
     if not summary["count"]:
         print("No brews logged yet.")
         return 0
@@ -90,7 +86,6 @@ def build_parser() -> argparse.ArgumentParser:
     ls.set_defaults(func=cmd_list)
 
     st = sub.add_parser("stats", help="show counts and average brew times")
-    st.add_argument("--json", action="store_true", help="machine-readable output")
     st.set_defaults(func=cmd_stats)
     return parser
 
