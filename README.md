@@ -28,3 +28,8 @@ what `stats` averages.
 pip install -e '.[test]'
 python -m pytest
 ```
+## Where the data lives
+
+`~/.brewlog.jsonl`, one JSON object per line. Set `BREWLOG_FILE` to use another
+file (handy for tests and for keeping separate logs). The file is plain text:
+back it up, grep it, edit it by hand.
