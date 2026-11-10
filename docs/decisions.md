@@ -27,3 +27,8 @@ Rule, on purpose: a log line whose method is not a current `BrewMethod` is
 never rejected and never dropped. It is loaded, shown as `other`, written back
 unchanged, and left out of timing averages. The log is the user's data; the
 enum is only our current vocabulary.
+## 2026-11-10 - Default roast is light
+
+The default moved from `medium` to `light`. Most logged beans are light, so the
+default should match the common case and save a flag on most `add` calls.
+Existing lines are unaffected because the roast is always written explicitly.

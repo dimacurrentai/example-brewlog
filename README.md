@@ -19,7 +19,7 @@ brewlog list
 brewlog stats
 ```
 
-`--roast` defaults to `medium`. `--seconds` is the active brew time, which is
+`--roast` defaults to `light`. `--seconds` is the active brew time, which is
 what `stats` averages.
 
 ## Tests
