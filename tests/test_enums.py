@@ -10,3 +10,11 @@ def test_brew_method_values_are_stable():
 def test_cold_brew_was_removed():
     with pytest.raises(ValueError):
         BrewMethod("cold_brew")
+def test_cli_default_roast_comes_from_the_enums_module(logfile):
+    import json
+
+    from brewlog.cli import main
+    from brewlog.enums import DEFAULT_ROAST
+
+    main(["add", "--method", "espresso", "--seconds", "28", "--dose", "18"])
+    assert json.loads(logfile.read_text())["roast"] == DEFAULT_ROAST.value

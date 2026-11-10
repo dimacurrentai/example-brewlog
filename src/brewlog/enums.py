@@ -17,3 +17,7 @@ class Roast(Enum):
     LIGHT = "light"
     MEDIUM = "medium"
     DARK = "dark"
+
+
+# What `brewlog add` logs when --roast is not given.
+DEFAULT_ROAST = Roast.MEDIUM

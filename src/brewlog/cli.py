@@ -5,7 +5,7 @@ import argparse
 from datetime import datetime, timezone
 
 from . import storage
-from .enums import BrewMethod, Roast
+from .enums import DEFAULT_ROAST, BrewMethod, Roast
 from .models import Brew
 from .stats import format_seconds, summarize
 
@@ -75,7 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     add = sub.add_parser("add", help="log a brew")
     add.add_argument("--method", required=True, choices=[m.value for m in BrewMethod])
-    add.add_argument("--roast", default=Roast.MEDIUM.value, choices=[r.value for r in Roast])
+    add.add_argument("--roast", default=DEFAULT_ROAST.value, choices=[r.value for r in Roast])
     add.add_argument("--seconds", required=True, type=_positive_int, help="brew time in seconds")
     add.add_argument("--dose", required=True, type=_positive_float, help="coffee dose in grams")
     add.add_argument("--notes", default="")
