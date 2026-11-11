@@ -18,9 +18,9 @@ def test_add_appends_a_json_line(logfile):
     assert record["notes"] == "floral"
 
 
-def test_roast_defaults_to_medium(logfile):
+def test_roast_defaults_to_light(logfile):
     main(ESPRESSO)
-    assert json.loads(logfile.read_text())["roast"] == "medium"
+    assert json.loads(logfile.read_text())["roast"] == "light"
 
 
 def test_unknown_method_is_rejected(logfile):
