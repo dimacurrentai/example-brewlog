@@ -22,3 +22,9 @@ def test_append_then_load_round_trips(tmp_path):
 def test_default_path_honours_env(monkeypatch, tmp_path):
     monkeypatch.setenv("BREWLOG_FILE", str(tmp_path / "x.jsonl"))
     assert storage.default_path() == tmp_path / "x.jsonl"
+def test_load_skips_blank_lines(tmp_path):
+    path = tmp_path / "brews.jsonl"
+    storage.append(path, sample())
+    with path.open("a") as fh:
+        fh.write("\n   \n")
+    assert storage.load(path) == [sample()]

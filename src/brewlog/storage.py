@@ -23,4 +23,4 @@ def load(path: Path) -> list[Brew]:
     if not path.exists():
         return []
     with path.open(encoding="utf-8") as fh:
-        return [Brew.from_dict(json.loads(line)) for line in fh]
+        return [Brew.from_dict(json.loads(line)) for line in fh if line.strip()]
