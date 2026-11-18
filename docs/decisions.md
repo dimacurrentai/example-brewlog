@@ -32,3 +32,9 @@ enum is only our current vocabulary.
 The default moved from `medium` to `light`. Most logged beans are light, so the
 default should match the common case and save a flag on most `add` calls.
 Existing lines are unaffected because the roast is always written explicitly.
+## 2026-11-18 - Roast stays at three values
+
+Priya proposed adding `medium_dark`. Rejected: every extra value is another
+choice at the prompt and another bucket in `stats`, and roast names are not
+standardised between roasters, so the line between the buckets would be
+arbitrary. Keep N small; put the nuance in the `notes` field.
