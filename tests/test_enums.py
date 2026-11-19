@@ -18,3 +18,8 @@ def test_cli_default_roast_comes_from_the_enums_module(logfile):
 
     main(["add", "--method", "espresso", "--seconds", "28", "--dose", "18"])
     assert json.loads(logfile.read_text())["roast"] == DEFAULT_ROAST.value
+def test_roast_values_are_stable():
+    # medium_dark was proposed and rejected on 2026-11-18; see docs/decisions.md.
+    from brewlog.enums import Roast
+
+    assert [r.value for r in Roast] == ["light", "medium", "dark"]
