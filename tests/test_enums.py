@@ -23,3 +23,11 @@ def test_roast_values_are_stable():
     from brewlog.enums import Roast
 
     assert [r.value for r in Roast] == ["light", "medium", "dark"]
+def test_package_version_matches_pyproject():
+    import tomllib
+    from pathlib import Path
+
+    import brewlog
+
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    assert tomllib.loads(pyproject.read_text())["project"]["version"] == brewlog.__version__
