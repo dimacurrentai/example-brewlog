@@ -33,3 +33,12 @@ python -m pytest
 `~/.brewlog.jsonl`, one JSON object per line. Set `BREWLOG_FILE` to use another
 file (handy for tests and for keeping separate logs). The file is plain text:
 back it up, grep it, edit it by hand.
+## Brew methods and roasts
+
+`--method` is one of `pour_over`, `french_press`, `espresso`, `aeropress`.
+
+`--roast` is one of `light` (default), `medium`, `dark`. For anything finer
+("medium-dark", "city+"), use `--notes`.
+
+Log lines with a method brewlog no longer knows (for example the old
+`cold_brew` entries) are kept and listed as `other`. See docs/decisions.md.
